@@ -1,0 +1,30 @@
+# Настройки графического движка
+
+const WIDTH = 1920;
+const HEIGHT = 1080;
+const FOV = 90;
+
+{
+    Window = {
+        Title = "Game Engine v1.0";
+        Width = WIDTH;
+        Height = HEIGHT;
+        Fullscreen = 1;
+    };
+
+    Render = {
+        # Прикол: остаток от деления ширины на 100, плюс 1
+        Texture_quality = $(WIDTH 100 mod() 1 +); 
+        
+        # Вычисляем аспект (примерно, целочисленно)
+        Aspect_ratio_approx = $(WIDTH HEIGHT /);
+        
+        Fov_rad = $(FOV 3 /); # Типа в радианах (очень грубо 30, хаха)
+    };
+    
+    Physics = {
+        Gravity = -10;
+        # Модуль гравитации
+        Gravity_abs = $( -10 abs() );
+    };
+}

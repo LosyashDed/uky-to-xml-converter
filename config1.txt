@@ -1,0 +1,21 @@
+# Конфигурация веб-сервера
+
+const DEFAULT_PORT = 8080;
+const MAX_CONN = 1000;
+const TIMEOUT = 30;
+
+{
+    Server = {
+        Host = "0.0.0.0";
+        Port = DEFAULT_PORT;
+        Workers = $(MAX_CONN 100 /); # 1000 / 10 = 10
+    };
+
+    Limits = {
+        # Вычисляем таймаут с запасом 5 секунд
+        Request_timeout = $(TIMEOUT 5 +);
+        Max_body_size = 1048576; # 1MB
+    };
+    
+    Debug = 1;
+}

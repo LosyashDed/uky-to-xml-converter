@@ -1,0 +1,73 @@
+# Сложная конфигурация игрового мира (Stress Test)
+
+const GRID_SIZE = 256;
+const MAX_ENTITIES = 1000;
+const LEVEL_OFFSET = 50;
+const BASE_DAMAGE = 15;
+const DIFFICULTY_MULTIPLIER = 3;
+
+{
+    World_settings = {
+        Global = {
+            # Вычисляем максимальное население: (1000 / 2) + 256 = 756
+            Max_population = $(MAX_ENTITIES 2 / GRID_SIZE +);
+            Day_night_cycle = 1;
+        };
+        
+        Physics = {
+            Gravity = -10;
+            # Сложная формула: abs(-10) * 2 + 5 = 25
+            Terminal_velocity = $( -10 abs() 2 * 5 + );
+        };
+    };
+
+    Regions = {
+        North_Zone = {
+            Id = 1;
+            # Координата: (256 * 1) + 50 = 306
+            X_start = $(GRID_SIZE 1 * LEVEL_OFFSET +); 
+            
+            Enemies = {
+                Boss_Troll = {
+                    # ХП: 100 * 3 + 500 = 800
+                    Hp = $(100 DIFFICULTY_MULTIPLIER * 500 +);
+                    
+                    # Урон: (15 * 3) / 2 = 22
+                    Damage = $(BASE_DAMAGE DIFFICULTY_MULTIPLIER * 2 /);
+                    
+                    Loot_table = {
+                        Gold = 1000;
+                        # Шанс дропа: 15 % 7 + 1 = 2
+                        Rare_item_chance = $(BASE_DAMAGE 7 mod() 1 +);
+                    };
+                };
+            };
+        };
+
+        South_Zone = {
+            Id = 2;
+            # Координата: (256 * 2) + 50 = 562
+            X_start = $(GRID_SIZE 2 * LEVEL_OFFSET +);
+            
+            Environment = {
+                Tree_density = 80;
+                # Остаток от деления 256 на 50 -> 6
+                Seed_value = $(GRID_SIZE LEVEL_OFFSET mod());
+                
+                Weather = {
+                    Rain_chance = 30;
+                    Wind_speed = $(100 20 /); # 5
+                };
+            };
+        };
+    };
+    
+    Stats = {
+        # Проверка длинного выражения в стеке
+        # 1 2 + 3 + 4 + 5 + = 15
+        Sum_test = $(1 2 + 3 + 4 + 5 +);
+        
+        # Проверка вложенности операторов: abs( (10-20) ) = 10
+        Abs_diff = $(10 20 - abs());
+    };
+}
